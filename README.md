@@ -45,6 +45,26 @@ npm run dev          # → http://localhost:5173
 Then: **Load sample** (or drop your own CSV) → optionally tweak options → **Send**.
 Try **Send** twice to watch the second run come back as `replayed` (idempotency).
 
+## Run behind the redirect load balancer (homework 2)
+
+[load-balancer/](load-balancer/) contains an HTTP-redirect (302/307) load
+balancer that spreads traffic across several Payments service instances —
+see its [README](load-balancer/README.md) for the design.
+
+```bash
+# 1. Start N backend instances (8081, 8082, ...)
+npm run lb:backends          # = ./load-balancer/run-backends.sh 2
+
+# 2. Start the balancer on :8000 (TypeScript, run natively by Node ≥ 22.18)
+npm run lb                   # = node load-balancer/src/server.ts
+
+# 3. Point the UI's proxy at the balancer instead of a single instance
+VITE_PROXY_TARGET=http://localhost:8000 npm run dev
+```
+
+The Vite proxy follows the balancer's redirects server-side (the Payments
+service has no CORS, so the browser couldn't follow them cross-origin itself).
+
 ## Build
 
 ```bash

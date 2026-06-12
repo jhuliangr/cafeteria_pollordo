@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/sample.ts","./src/lib/client.ts","./src/lib/csv.ts","./src/lib/validate.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/sample.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/OptionsPanel.tsx","./src/components/RowForm.tsx","./src/components/RowsTable.tsx","./src/components/SummaryPanel.tsx","./src/hooks/usePaymentRun.ts","./src/lib/client.ts","./src/lib/csv.ts","./src/lib/validate.ts"],"version":"5.9.3"}
