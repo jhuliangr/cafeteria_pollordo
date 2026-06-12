@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lb": "node load-balancer/src/server.ts",
+    "lb:backends": "load-balancer/run-backends.sh",
+    "lb:typecheck": "tsc -p load-balancer"
   },
   "dependencies": {
     "react": "^18.3.1",
