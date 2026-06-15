@@ -1,0 +1,53 @@
+# One coordinator DB + two payment shards, each a separate Postgres instance.
+# The payments table is sharded across shard0/shard1 (homework requirement:
+# "sharded between more than 1 instance of database"). To change the shard
+# count statically: add/remove a shard service here AND update SHARD_DSNS in
+# .env to match (order = shard index). No resharding logic is provided.
+
+services:
+  coordinator:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: payments
+      POSTGRES_DB: coordinator
+    ports: ["5432:5432"]
+    volumes: ["coordinator-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payments -d coordinator"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  shard0:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: payments
+      POSTGRES_DB: shard0
+    ports: ["5433:5432"]
+    volumes: ["shard0-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payments -d shard0"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  shard1:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: payments
+      POSTGRES_DB: shard1
+    ports: ["5434:5432"]
+    volumes: ["shard1-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payments -d shard1"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  coordinator-data:
+  shard0-data:
+  shard1-data:
